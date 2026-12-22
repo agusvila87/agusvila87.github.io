@@ -92,7 +92,7 @@ nav{position:sticky;top:0;z-index:60;background:rgba(7,6,13,.86);backdrop-filter
 .nl:hover{color:var(--text)}
 .nl.cta{color:var(--cyan);padding:10px 14px;box-shadow:inset 0 0 0 1px var(--cyan)}
 .nl.cta:hover{background:rgba(76,201,240,.1);color:var(--cyan-hi)}
-@media(max-width:900px){.nl:not(.cta){display:none}}
+@media(max-width:1060px){.nl:not(.cta){display:none}}
 @media(max-width:420px){.nav-in{gap:12px}.mark{font-size:14px;letter-spacing:.1em}.nl.cta{padding:10px 10px}}
 
 /* ── hero ── */
@@ -152,7 +152,7 @@ section{padding:clamp(48px,7vw,88px) 0}
 .proj:hover{box-shadow:inset 0 0 0 2px var(--line-2)}
 .proj-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr)}
 @media(max-width:900px){.proj-grid{grid-template-columns:1fr}}
-.shot{position:relative;padding:14px;display:flex;flex-direction:column;gap:8px}
+.shot{position:relative;min-width:0;padding:14px;display:flex;flex-direction:column;gap:8px}
 .media{position:relative;overflow:hidden;background:var(--deep);box-shadow:inset 0 0 0 2px var(--line)}
 .media::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(0deg,rgba(7,6,13,.18) 0 1px,transparent 1px 3px)}
 /* height:auto es obligatorio: el atributo height del <img> si no pisa el aspect-ratio */
@@ -206,6 +206,8 @@ section{padding:clamp(48px,7vw,88px) 0}
 .phones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:0 14px 14px}
 .phone{position:relative;aspect-ratio:9/20;overflow:hidden;background:var(--void);box-shadow:inset 0 0 0 1px var(--line)}
 .phone img{width:100%;height:100%;object-fit:cover;display:block}
+/* variante de 4 pantallas dentro de la columna de imagenes (Loop Potion) */
+.phones.four{grid-template-columns:repeat(4,minmax(0,1fr));padding:0}
 @media(max-width:900px){
   .vid .tag{top:8px;left:8px;font-size:8px;letter-spacing:.1em;padding:4px 6px}
   .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
@@ -235,7 +237,9 @@ section{padding:clamp(48px,7vw,88px) 0}
 .foot{display:flex;flex-wrap:wrap;gap:8px 14px;padding-top:12px;border-top:2px solid var(--line-soft)}
 .foot a,.foot span{font-family:var(--pixel);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
 .foot span{color:var(--dim)}
+.foot a span{color:inherit}
 .tiles-h{font-family:var(--pixel);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:34px;padding-bottom:12px;border-bottom:2px solid var(--line-soft)}
+.tiles-h.first{margin-top:0;margin-bottom:18px;scroll-margin-top:84px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin-top:18px}
 .tile{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;transition:transform .25s}
 .tile:hover{transform:translateY(-3px)}
@@ -248,6 +252,7 @@ section{padding:clamp(48px,7vw,88px) 0}
 
 /* ── qué hago / docencia ── */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.skills.two{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}
 .skill{background:var(--panel);box-shadow:inset 0 0 0 2px var(--line);padding:22px;display:flex;flex-direction:column;gap:10px}
 .skill .num{display:flex;align-items:center;gap:10px;font-family:var(--pixel);font-size:10px;letter-spacing:.16em;color:var(--cyan)}
 .skill .num::before{content:"";width:9px;height:9px;background:currentColor;transform:rotate(45deg);flex:none}
@@ -296,9 +301,10 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
     </div>
     <a href="#top" class="mark">AGUSTÍN VILA</a>
     <a href="#destacados" class="nl"><span data-lang="en">Projects</span><span data-lang="es">Proyectos</span></a>
-    <a href="#davinci" class="nl"><span data-lang="en">Student work</span><span data-lang="es">Da Vinci</span></a>
+    <a href="#carrera" class="nl"><span data-lang="en">Student work</span><span data-lang="es">Carrera</span></a>
     <a href="#quehago" class="nl"><span data-lang="en">What I do</span><span data-lang="es">Qué hago</span></a>
     <a href="#docencia" class="nl"><span data-lang="en">Teaching</span><span data-lang="es">Docencia</span></a>
+    <a href="#formacion" class="nl"><span data-lang="en">Education</span><span data-lang="es">Formación</span></a>
     <a href="Agustin_Vila_Game_Designer_CV.pdf" class="nl cv-link" download>CV</a>
     <a href="#contacto" class="nl cta px4"><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a>
   </div>
@@ -325,7 +331,8 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
       se la haya explicado.</p>
 
       <div class="stats">
-        <div class="stat px4"><b>2</b><span data-lang="en">Professional games</span><span data-lang="es">Juegos profesionales</span></div>
+        <div class="stat px4"><b>4</b><span data-lang="en">Professional games</span><span data-lang="es">Juegos profesionales</span></div>
+        <div class="stat px4"><b>40+</b><span data-lang="en">Projects overall</span><span data-lang="es">Proyectos en total</span></div>
         <div class="stat amber px4"><b>1</b><span data-lang="en">Coming to Steam</span><span data-lang="es">En camino a Steam</span></div>
         <div class="stat px4"><b data-lang="en">3 yrs</b><b data-lang="es">3 años</b><span data-lang="en">In production</span><span data-lang="es">En producción</span></div>
         <div class="stat px4"><b class="sm">Unity · Unreal</b><span data-lang="en">Engines</span><span data-lang="es">Motores</span></div>
@@ -346,9 +353,9 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
     <div class="sec-head rv">
       <div class="eyebrow"><span data-lang="en">// 01 · Professional work</span><span data-lang="es">// 01 · Trabajo profesional</span></div>
       <h2 class="h2"><span data-lang="en">Featured</span><span data-lang="es">Destacados</span></h2>
-      <p class="lede" data-lang="en">Two games, two studios, two platforms, and a third one on the way.
+      <p class="lede" data-lang="en">Four games, three studios: two live, one coming to Steam and one in closed testing.
       For each: the design problem it posed and what I decided to do about it.</p>
-      <p class="lede" data-lang="es">Dos juegos, dos estudios, dos plataformas, y un tercero en camino.
+      <p class="lede" data-lang="es">Cuatro juegos, tres estudios: dos publicados, uno en camino a Steam y uno en prueba cerrada.
       En cada uno: qué problema de diseño había y qué decidí al respecto.</p>
     </div>
 
@@ -447,7 +454,7 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
           <dl class="meta">
             <div><dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt><dd>Game Designer · Combat, Enemy &amp; Level Design</dd></div>
             <div><dt><span data-lang="en">Studio</span><span data-lang="es">Estudio</span></dt><dd><span data-lang="en">KYKUYO · Singapore, remote</span><span data-lang="es">KYKUYO · Singapur, remoto</span></dd></div>
-            <div><dt><span data-lang="en">Period</span><span data-lang="es">Período</span></dt><dd><span data-lang="en">Oct 2023 – Aug 2026</span><span data-lang="es">Oct 2023 a ago 2026</span></dd></div>
+            <div><dt><span data-lang="en">Period</span><span data-lang="es">Período</span></dt><dd><span data-lang="en">Oct 2023 - Sep 2026</span><span data-lang="es">Oct 2023 a sep 2026</span></dd></div>
             <div><dt><span data-lang="en">Engine</span><span data-lang="es">Motor</span></dt><dd>Unity</dd></div>
             <div><dt><span data-lang="en">Platform</span><span data-lang="es">Plataforma</span></dt><dd><span data-lang="en">Mobile · Geolocation &amp; AR</span><span data-lang="es">Mobile · Geolocalización y AR</span></dd></div>
           </dl>
@@ -504,7 +511,6 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
     </article>
 
     <!-- ── NOCTIS · lo que viene ──
-         EDITAR: completá Rol, Estudio y Motor en la ficha de abajo (están comentados).
          Salió en Google Play el 23/11/2026. Cuando salga en iOS, cambiá "App Store · soon"
          por el link, igual que en SolAR.
          A la izquierda va el Short de gameplay (vertical) con la leyenda de formas al lado;
@@ -533,11 +539,9 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
             <span class="chip px4" style="color:var(--green)"><span data-lang="en">Out now</span><span data-lang="es">Ya disponible</span></span>
           </div>
           <dl class="meta">
-            <!-- EDITAR: descomentá y completá estas filas
-            <div><dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt><dd>[TU ROL]</dd></div>
-            <div><dt><span data-lang="en">Studio</span><span data-lang="es">Estudio</span></dt><dd>[ESTUDIO]</dd></div>
-            <div><dt><span data-lang="en">Engine</span><span data-lang="es">Motor</span></dt><dd>[MOTOR]</dd></div>
-            -->
+            <div><dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt><dd><span data-lang="en">Game Designer &amp; Producer</span><span data-lang="es">Game Designer y Productor</span></dd></div>
+            <div><dt><span data-lang="en">Studio</span><span data-lang="es">Estudio</span></dt><dd><span data-lang="en">AG87 Studios · my own studio</span><span data-lang="es">AG87 Studios · mi estudio</span></dd></div>
+            <div><dt><span data-lang="en">Engine</span><span data-lang="es">Motor</span></dt><dd>Unity 6 · C#</dd></div>
             <div><dt><span data-lang="en">Platform</span><span data-lang="es">Plataforma</span></dt><dd>Mobile</dd></div>
             <div><dt><span data-lang="en">Status</span><span data-lang="es">Estado</span></dt><dd><span data-lang="en">Live on Google Play · iOS coming soon</span><span data-lang="es">Disponible en Google Play · iOS próximamente</span></dd></div>
           </dl>
@@ -552,6 +556,9 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
             <p>Every boss follows one rule: <strong>it has to give your finger a reason not to sit
             on top of it</strong>. Auras that block damage, towers that shield it from afar, a
             mirror twin that takes the hits, moons orbiting wider than your field.</p>
+            <p>I designed its <strong>12 enemy types, 4 of them bosses</strong>, plus the
+            progression, economy and balance, and directed production end to end: closed testing,
+            <strong>more than 30 versions</strong> iterated on tester feedback, and launch.</p>
           </div>
           <div class="copy" data-lang="es">
             <p>Un juego mobile de defensa espacial. Tu dedo es un campo de fuerza: lo arrastrás por
@@ -563,6 +570,9 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
             <p>Cada jefe sigue una regla: <strong>tiene que darle al dedo una razón para no
             quedarse encima</strong>. Auras que frenan el daño, torres que lo protegen de lejos,
             un reflejo que recibe los golpes, lunas que orbitan más lejos que tu campo.</p>
+            <p>Diseñé sus <strong>12 tipos de enemigos, 4 de ellos jefes</strong>, la progresión,
+            la economía y el balance, y dirigí la producción de punta a punta: prueba cerrada,
+            <strong>más de 30 versiones</strong> iteradas con feedback de testers y lanzamiento.</p>
           </div>
 
           <div class="chips">
@@ -590,6 +600,62 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
       </div>
     </article>
 
+    <!-- ── LOOP POTION ──
+         En prueba cerrada en Google Play. Cuando salga a producción: cambiar la etiqueta y el
+         estado por "Publicado" y sumar el link de Google Play abajo, igual que en NOCTIS.
+         Imágenes: salen de la ficha de Play (Loop Potion Game/Arte/Ficha_Play/en). -->
+    <article class="proj px10 rv">
+      <div class="proj-grid">
+        <div class="shot">
+          <div class="media px6">
+            <span class="tag amber px4"><span data-lang="en">Closed testing · Android</span><span data-lang="es">Prueba cerrada · Android</span></span>
+            <picture><source srcset="assets/looppotion/portada.webp" type="image/webp"><img src="assets/looppotion/portada.jpg" width="1024" height="500" style="aspect-ratio:1024/500" loading="lazy" alt="Loop Potion key art: a corked potion flask next to the logo" data-alt-es="Portada de Loop Potion: un frasco de poción con corcho junto al logo"></picture>
+          </div>
+          <div class="phones four">
+            <div class="phone px4"><picture><source srcset="assets/looppotion/tablero.webp" type="image/webp"><img src="assets/looppotion/tablero.jpg" width="450" height="1000" loading="lazy" alt="A level board: flasks around the circular channel, with liquid spinning" data-alt-es="Un nivel: frascos alrededor del canal circular, con líquido girando"></picture></div>
+            <div class="phone px4"><picture><source srcset="assets/looppotion/canal.webp" type="image/webp"><img src="assets/looppotion/canal.jpg" width="450" height="1000" loading="lazy" alt="A harder level with the channel limit on screen" data-alt-es="Un nivel más difícil con el cupo del canal a la vista"></picture></div>
+            <div class="phone px4"><picture><source srcset="assets/looppotion/escarcha.webp" type="image/webp"><img src="assets/looppotion/escarcha.jpg" width="450" height="1000" loading="lazy" alt="A level with a frozen flask" data-alt-es="Un nivel con un frasco congelado por la escarcha"></picture></div>
+            <div class="phone px4"><picture><source srcset="assets/looppotion/laboratorio.webp" type="image/webp"><img src="assets/looppotion/laboratorio.jpg" width="450" height="1000" loading="lazy" alt="Home screen with the laboratory being restored" data-alt-es="Pantalla de inicio con el laboratorio en restauración"></picture></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <h3>Loop Potion</h3>
+          <dl class="meta">
+            <div><dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt><dd><span data-lang="en">Game Designer &amp; Producer</span><span data-lang="es">Game Designer y Productor</span></dd></div>
+            <div><dt><span data-lang="en">Studio</span><span data-lang="es">Estudio</span></dt><dd><span data-lang="en">AG87 Studios · my own studio</span><span data-lang="es">AG87 Studios · mi estudio</span></dd></div>
+            <div><dt><span data-lang="en">Engine</span><span data-lang="es">Motor</span></dt><dd>Unity 6 · C#</dd></div>
+            <div><dt><span data-lang="en">Platform</span><span data-lang="es">Plataforma</span></dt><dd>Android</dd></div>
+            <div><dt><span data-lang="en">Status</span><span data-lang="es">Estado</span></dt><dd><span data-lang="en">In closed testing on Google Play</span><span data-lang="es">En prueba cerrada en Google Play</span></dd></div>
+          </dl>
+
+          <div class="copy" data-lang="en">
+            <p>A casual liquid-sorting puzzle set in an alchemist's crypt. You tap a flask and its
+            top layer pours into a <strong>circular channel that never stops spinning</strong>,
+            until the liquid finds the flask that already holds its color.</p>
+            <p>The channel has <strong>limited room</strong>: every tap uses some up, every flask
+            that receives gives it back. One finger, one decision. The depth lies in which flask
+            to tap and when, not in dexterity.</p>
+            <p>It's designed for an older audience, so readability comes first: large text, a symbol
+            on every color, and a channel that swells and changes color before it overflows.</p>
+            <p>It has <strong>1,000 levels</strong> today, all solvable without boosters, and the
+            goal is 10,000.</p>
+          </div>
+          <div class="copy" data-lang="es">
+            <p>Puzzle casual de ordenar líquidos, ambientado en la cripta de un alquimista. Tocás un
+            frasco y su capa de arriba cae a un <strong>canal circular que nunca deja de
+            girar</strong>, hasta que el líquido encuentra el frasco que ya tiene su color.</p>
+            <p>El canal tiene <strong>cupo limitado</strong>: cada toque lo gasta y cada frasco que
+            recibe lo libera. Un dedo, una decisión. La profundidad está en qué frasco tocar y
+            cuándo, no en la destreza.</p>
+            <p>Está pensado para gente grande, así que la legibilidad va primero: letra grande, un
+            símbolo en cada color y un canal que engorda y cambia de color antes de desbordar.</p>
+            <p>Hoy tiene <strong>1.000 niveles</strong>, todos con solución sin potenciadores, y la
+            meta es llegar a 10.000.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
     <!-- ═══════════════════════════════════════════════════════════════════
          SERIOUS GAME DE PREVENCIÓN DE INCENDIOS  ·  SIN PUBLICAR
          Cuando tengas los datos: copiá la estructura de la tarjeta de SolAR
@@ -599,19 +665,67 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
   </div>
 </section>
 
-<!-- ═══════════ DA VINCI ═══════════ -->
+<!-- ═══════════ CARRERA: UADE Y DA VINCI ═══════════ -->
+<!-- El id "davinci" lo usan los links del CV: no cambiarlo ni sacarlo. -->
 <!-- Videos verificados uno por uno contra sites.google.com/view/agustin-vila-portfolio -->
-<section id="davinci">
+<section id="carrera">
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="eyebrow">// 02 · Escuela Da Vinci</div>
+      <div class="eyebrow"><span data-lang="en">// 02 · UADE &amp; Escuela Da Vinci</span><span data-lang="es">// 02 · UADE y Escuela Da Vinci</span></div>
       <h2 class="h2"><span data-lang="en">Student projects</span><span data-lang="es">Proyectos de carrera</span></h2>
-      <p class="lede" data-lang="en">Finished, playable games from my game development degree. The ones at
-      the top show best how I design; the rest are below, all with video and download.</p>
-      <p class="lede" data-lang="es">Juegos terminados y jugables de la carrera de Videojuegos. Arriba están
-      los que mejor muestran cómo diseño; abajo el resto, todos con video y descarga.</p>
+      <p class="lede" data-lang="en">Finished, playable games from my two degrees: my final project at UADE
+      first, then 8 of the more than 20 games I made at Escuela Da Vinci.</p>
+      <p class="lede" data-lang="es">Juegos terminados y jugables de mis dos carreras: primero mi proyecto
+      final en UADE, y después 8 de los más de 20 que hice en Escuela Da Vinci.</p>
     </div>
 
+    <!-- ── UNMAGIC · proyecto final de UADE ── -->
+    <div class="tiles-h first rv"><span data-lang="en">UADE · Final project 2026</span><span data-lang="es">UADE · Proyecto final 2026</span></div>
+    <article class="proj px10 rv">
+      <div class="proj-grid">
+        <div class="shot" style="justify-content:center">
+          <div class="media px6">
+            <span class="tag green px4"><span data-lang="en">Playable · itch.io</span><span data-lang="es">Jugable · itch.io</span></span>
+            <button class="yt" data-id="UE5eiLqEpwM" aria-label="Watch the Unmagic trailer" data-aria-es="Ver el trailer de Unmagic">
+              <img src="https://i.ytimg.com/vi/UE5eiLqEpwM/maxresdefault.jpg" data-fb="https://i.ytimg.com/vi/UE5eiLqEpwM/hqdefault.jpg" width="1280" height="720" loading="lazy" alt="Unmagic trailer" data-alt-es="Trailer de Unmagic">
+              <span class="play"><i></i></span>
+            </button>
+          </div>
+        </div>
+        <div class="proj-body">
+          <h3>Unmagic</h3>
+          <dl class="meta">
+            <div><dt><span data-lang="en">Role</span><span data-lang="es">Rol</span></dt><dd><span data-lang="en">Game Designer &amp; Project Manager</span><span data-lang="es">Game Designer y Project Manager</span></dd></div>
+            <div><dt><span data-lang="en">Team</span><span data-lang="es">Equipo</span></dt><dd><span data-lang="en">EOG Games · team of 6</span><span data-lang="es">EOG Games · equipo de 6</span></dd></div>
+            <div><dt><span data-lang="en">Engine</span><span data-lang="es">Motor</span></dt><dd>Unity 6 · C#</dd></div>
+            <div><dt><span data-lang="en">Platform</span><span data-lang="es">Plataforma</span></dt><dd>PC</dd></div>
+          </dl>
+
+          <div class="copy" data-lang="en">
+            <p>A turn-based tactical roguelite in 3D voxel. <strong>Time advances only when you
+            act</strong>, and attacks are telegraphed on the grid before they land.</p>
+            <p>You fuse orbs blind to build your power, and the more you stack, the higher the risk
+            of a curse. The boss has <strong>3 phases and nothing can be blocked</strong>: you beat
+            it by reading the floor and moving.</p>
+            <p>I was in charge of the GDD, balance, production and pitch.</p>
+          </div>
+          <div class="copy" data-lang="es">
+            <p>Roguelite táctico por turnos en 3D vóxel. <strong>El tiempo avanza solo cuando
+            actuás</strong>, y los ataques se anuncian en la grilla antes de caer.</p>
+            <p>Fusionás orbes a ciegas para construir tu poder, y cuanto más juntás, más riesgo hay
+            de una maldición. El jefe tiene <strong>3 fases y nada se puede bloquear</strong>: se le
+            gana leyendo el piso y moviéndose.</p>
+            <p>Estuve a cargo del GDD, el balance, la producción y el pitch.</p>
+          </div>
+
+          <div class="proj-links">
+            <a href="https://agusvila87.itch.io/unmagic" target="_blank" rel="noopener"><span data-lang="en">Play on itch.io</span><span data-lang="es">Jugar en itch.io</span> ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="tiles-h first rv" id="davinci" style="margin-top:34px">Escuela Da Vinci</div>
     <div class="grid rv">
       <article class="mini px6">
         <button class="yt" data-id="4lcbUXcykps" aria-label="Watch Cold Blooded gameplay" data-aria-es="Ver gameplay de Cold Blooded">
@@ -622,10 +736,10 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
         <div class="mini-body">
           <h4>Cold Blooded</h4>
           <div class="line"><span data-lang="en">PC · Unity 3D · Single-player FPS · Solo</span><span data-lang="es">PC · Unity 3D · FPS single player · Solo</span></div>
-          <p data-lang="en">My final degree project, built end to end by me: <strong>3 levels and 3
+          <p data-lang="en">My final project at Da Vinci, built end to end by me: <strong>3 levels and 3
           distinct bosses</strong>, with custom waypoint, explosion and object-throwing systems.
           Full level design, programming and writing.</p>
-          <p data-lang="es">Proyecto final de carrera, hecho de punta a punta por mí: <strong>3 niveles y 3
+          <p data-lang="es">Mi proyecto final en Da Vinci, hecho de punta a punta por mí: <strong>3 niveles y 3
           bosses distintos</strong>, con sistemas propios de waypoints, explosiones y lanzamiento
           de objetos. Level design, programación y guion completos.</p>
           <div class="foot">
@@ -646,11 +760,11 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
           <p data-lang="en">A mobile survival shooter made solo: design, levels, programming and
           writing. I took it from <strong>25 to a stable 60 FPS</strong> on low-end phones, cutting
           over 500k polygons through level design and occlusion culling, plus combined meshes,
-          texture atlases and static branching to bring draw calls down.</p>
+          texture atlases and static batching to bring draw calls down.</p>
           <p data-lang="es">Shooter de supervivencia para mobile, hecho en solitario: diseño, niveles,
           programación y guion. Lo llevé de <strong>25 a 60 FPS estables</strong> en celulares de
           gama baja, con más de 500k polígonos menos gracias al level design y al occlusion
-          culling, sumado a meshes combinados, texture atlas y static branching para bajar los
+          culling, sumado a meshes combinados, texture atlas y static batching para bajar los
           draw calls.</p>
           <div class="foot">
             <span><span data-lang="en">Game &amp; Level Design · Programming · Optimization</span><span data-lang="es">Game &amp; Level Design · Programación · Optimización</span></span>
@@ -666,11 +780,11 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
         </button>
         <div class="mini-body">
           <h4>Grab it, It's Hot!</h4>
-          <div class="line"><span data-lang="en">PC · Unity 3D · Online multiplayer up to 16 with Photon · Course: Network Development</span><span data-lang="es">PC · Unity 3D · Multiplayer online hasta 16 con Photon · Materia: Desarrollo de Redes</span></div>
-          <p data-lang="en">A networked party game: online multiplayer for up to 16 players with
+          <div class="line"><span data-lang="en">PC · Unity 3D · Online multiplayer up to 4 with Photon · Course: Network Development</span><span data-lang="es">PC · Unity 3D · Multiplayer online hasta 4 con Photon · Materia: Desarrollo de Redes</span></div>
+          <p data-lang="en">A networked party game: online multiplayer for up to 4 players with
           Photon. I handled the programming, the mechanics design and the levels. A small
           project, but the one I enjoyed making the most.</p>
-          <p data-lang="es">Party game en red: multijugador online de hasta 16 jugadores con Photon. Me ocupé
+          <p data-lang="es">Party game en red: multijugador online de hasta 4 jugadores con Photon. Me ocupé
           de la programación, el diseño de mecánicas y los niveles. Un proyecto chico, pero el
           que más disfruté hacer.</p>
           <div class="foot">
@@ -681,7 +795,7 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
       </article>
     </div>
 
-    <div class="tiles-h rv"><span data-lang="en">More from the program</span><span data-lang="es">También de la carrera</span></div>
+    <div class="tiles-h rv"><span data-lang="en">More from Da Vinci</span><span data-lang="es">También de Da Vinci</span></div>
     <div class="tiles rv">
       <article class="tile px4">
         <button class="yt" data-id="S9SGYD3hVBs" aria-label="Watch Bit Con gameplay" data-aria-es="Ver gameplay de Bit Con">
@@ -781,7 +895,8 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
       <span class="tool px4">Photon</span><span class="tool px4">Claude Code</span><span class="tool px4">Blender</span>
       <span class="tool px4">Maya</span><span class="tool px4">Adobe Suite</span><span class="tool px4">Git</span>
       <span class="tool px4">Figma</span><span class="tool px4">Miro</span><span class="tool px4">Notion</span>
-      <span class="tool px4">Google Sheets</span>
+      <span class="tool px4">HackNPlan</span><span class="tool px4">Google Sheets</span>
+      <span class="tool px4">Google Play Console</span><span class="tool px4">AdMob</span><span class="tool px4">Google Ads</span>
     </div>
   </div>
 </section>
@@ -791,23 +906,48 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
   <div class="wrap">
     <div class="sec-head rv">
       <div class="eyebrow"><span data-lang="en">// 04 · Teaching design</span><span data-lang="es">// 04 · Enseñar diseño</span></div>
-      <h2 class="h2"><span data-lang="en">Teaching &amp; mentoring</span><span data-lang="es">Docencia y mentoría</span></h2>
-      <p class="lede" data-lang="en">I'm drawn to systems that teach, and to teaching itself: I ran a game
-      design workshop for kids and I mentor at game jams.</p>
-      <p class="lede" data-lang="es">Me interesan los sistemas que enseñan, y también enseñar: di un taller de
-      diseño para chicos y soy mentor en game jams.</p>
+      <h2 class="h2"><span data-lang="en">Teaching</span><span data-lang="es">Docencia</span></h2>
+      <p class="lede" data-lang="en">I'm drawn to systems that teach, and to teaching itself: I give private
+      lessons in game design and Unity, ran a workshop for kids and assisted at Global Game Jam.</p>
+      <p class="lede" data-lang="es">Me interesan los sistemas que enseñan, y también enseñar: doy clases
+      particulares de game design y Unity, di un taller para chicos y fui ayudante en la Global Game Jam.</p>
     </div>
 
-    <div class="skills rv">
-      <div class="skill px6"><span class="num amber"><span data-lang="en">Jul – Dec 2025</span><span data-lang="es">Jul a dic 2025</span></span><h4>Escuela Modelo de Bella Vista</h4>
+    <div class="skills two rv">
+      <div class="skill px6"><span class="num amber"><span data-lang="en">Since Nov 2026</span><span data-lang="es">Desde nov 2026</span></span><h4><span data-lang="en">Private lessons · Superprof</span><span data-lang="es">Clases particulares · Superprof</span></h4>
+        <p data-lang="en">One-on-one online lessons for kids, teens and adults, with my own curriculum: a game design track (16 lessons) and two Unity and C# tracks, 2D and 3D (10 lessons each).</p>
+        <p data-lang="es">Clases online uno a uno para chicos, adolescentes y adultos, con programa propio: una ruta de game design (16 clases) y dos de Unity y C#, en 2D y 3D (10 clases cada una).</p>
+        <div class="foot"><a href="https://www.superprof.com.ar/game-designer-con-juegos-publicados-ensena-crear-primer-videojuego-unity-desde-cero-diseno-niveles-programacion-clases.html" target="_blank" rel="noopener"><span data-lang="en">Superprof profile</span><span data-lang="es">Perfil en Superprof</span> ↗</a></div></div>
+      <div class="skill px6"><span class="num amber"><span data-lang="en">Jul - Dec 2025</span><span data-lang="es">Jul a dic 2025</span></span><h4>Escuela Modelo de Bella Vista</h4>
         <p data-lang="en">Ran the school's game design workshop for two groups of 5th and 6th graders, about 35 students each, around 70 in total. I designed a game in which every student built their own adventure, and used it to teach the fundamentals of design.</p>
         <p data-lang="es">Tallerista del taller de diseño de videojuegos, con dos comisiones de 5.º y 6.º grado de unos 35 alumnos cada una, unos 70 en total. Diseñé un juego en el que cada alumno armaba su propia aventura, y con él enseñé los conceptos básicos de diseño.</p></div>
       <div class="skill px6"><span class="num amber">2024</span><h4>Global Game Jam UADE</h4>
-        <p data-lang="en">Mentored around 5 teams, giving design and scope feedback so each one reached a finished game.</p>
-        <p data-lang="es">Mentor de unos 5 equipos, con feedback de diseño y de scope para que cada uno llegara a un juego terminado.</p></div>
+        <p data-lang="en">Assistant to around 5 teams, giving design and scope feedback so each one reached a finished game.</p>
+        <p data-lang="es">Ayudante de unos 5 equipos, con feedback de diseño y de scope para que cada uno llegara a un juego terminado.</p></div>
       <div class="skill px6"><span class="num amber">UADE</span><h4><span data-lang="en">Design feedback</span><span data-lang="es">Feedback de diseño</span></h4>
         <p data-lang="en">For classmates in Intro to Design, Systems Design, Applied Games and Final Project, who applied it to their submissions.</p>
         <p data-lang="es">A compañeros de Introducción al Diseño, Diseño de Sistemas, Juegos Aplicados y Proyecto Final, que lo aplicaron en sus entregas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FORMACIÓN ═══════════ -->
+<section id="formacion">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow"><span data-lang="en">// 05 · Degrees</span><span data-lang="es">// 05 · Títulos</span></div>
+      <h2 class="h2"><span data-lang="en">Education</span><span data-lang="es">Formación</span></h2>
+    </div>
+
+    <div class="skills rv">
+      <div class="skill px6"><span class="num">2018 - 2023</span><h4><span data-lang="en">Higher Technical Degree in Virtual Simulator Design and Programming</span><span data-lang="es">Técnico Superior en Diseño y Programación de Simuladores Virtuales</span></h4>
+        <div class="line"><span data-lang="en">Escuela Da Vinci · Degree awarded · GPA 8.37/10</span><span data-lang="es">Escuela Da Vinci · Título obtenido · Promedio 8,37</span></div>
+        <p data-lang="en">Completed in 2023, diploma received in 2024. More than 20 games made during the program; 8 of them are on this site.</p>
+        <p data-lang="es">Terminado en 2023, título físico entregado en 2024. Más de 20 juegos hechos en la cursada; 8 están en este sitio.</p></div>
+      <div class="skill px6"><span class="num"><span data-lang="en">2023 - 2027 · In progress</span><span data-lang="es">2023 - 2027 · En curso</span></span><h4><span data-lang="en">Bachelor's Degree in Video Game Development (Licenciatura)</span><span data-lang="es">Licenciatura en Desarrollo de Videojuegos</span></h4>
+        <div class="line"><span data-lang="en">UADE · Currently in final year · GPA 8.36/10</span><span data-lang="es">UADE · Cursando el último año · Promedio 8,36</span></div>
+        <p data-lang="en">Final project: Unmagic, as Game Designer and Project Manager. GDD, balance, production and pitch.</p>
+        <p data-lang="es">Proyecto final: Unmagic, como Game Designer y Project Manager. GDD, balance, producción y pitch.</p></div>
     </div>
   </div>
 </section>
@@ -816,7 +956,7 @@ footer{position:relative;z-index:2;border-top:2px solid var(--line-soft)}
 <section id="contacto">
   <div class="wrap">
     <div class="contact px10 scan rv">
-      <div class="eyebrow"><span data-lang="en">// 05 · Contact</span><span data-lang="es">// 05 · Contacto</span></div>
+      <div class="eyebrow"><span data-lang="en">// 06 · Contact</span><span data-lang="es">// 06 · Contacto</span></div>
       <p class="contact-h" data-lang="en">Let's talk<em>about your game</em></p>
       <p class="contact-h" data-lang="es">Hablemos<em>de tu juego</em></p>
       <p class="lede" data-lang="en">I can share design docs, annotated layouts and balancing spreadsheets
