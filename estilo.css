@@ -66,9 +66,10 @@ h1{font-size:clamp(40px,min(5.3vw,9.6vh),96px);letter-spacing:-.025em;line-heigh
 .cabeza{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:end}
 .juego p+p{margin-top:16px}
 .rol{font-size:16px;opacity:.8}
-.links{display:flex;flex-wrap:wrap;gap:4px 24px;font-weight:700}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;font-weight:700}
 .links a,.links>span{padding:8px 0}
 .links>span{font-weight:500;opacity:.8}
+.links .boton{padding:10px 22px}
 .juego h3{font-size:24px}
 
 #solar{background:#c9f2ea;color:#0b3a36}
@@ -206,3 +207,6 @@ figcaption{font-size:16px;margin-top:10px}
 }
 @media(max-width:520px){#primeros{grid-template-columns:minmax(0,1fr)}.elegir button{padding:12px}.elegir button span{font-size:15px}nav{gap:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.conos .golpe,.golpeado,.embiste{animation:none}.ficha{transition:none}}
+#looppotion .links .boton{background:#ffd23f;border-color:#ffd23f;color:#141414}
+#unmagic .links .boton{background:#e6c37e;border-color:#e6c37e;color:#141414}
+#looppotion .links .boton:hover,#unmagic .links .boton:hover{background:#fff;border-color:#fff}

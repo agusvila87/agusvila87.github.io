@@ -42,6 +42,7 @@ const TXT = {
   noctisJefes: [L('Uno tiene un aura que frena el daño.', 'One has an aura that blocks damage.'), L('A otro lo protegen torres desde lejos.', 'Another is shielded by towers from afar.'), L('Otro tiene un reflejo que recibe los golpes.', 'Another has a mirror twin that takes the hits.'), L('Y otro, lunas que orbitan más lejos que tu campo.', 'And another, moons that orbit wider than your field.')],
   noctisLetra: L('La letra de NOCTIS es m6x11plus, de Daniel Linssen.', 'The NOCTIS typeface is m6x11plus, by Daniel Linssen.'),
 
+  testers: L('Sumate al grupo de testers', 'Join the testers group'),
   loopRegla: L('Se gana eligiendo, no apurándose', 'You win by choosing, not by rushing'),
   loopRol: L('Game designer y productor en AG87 Studios. Android, en prueba cerrada, con 1.000 niveles.', 'Game designer and producer at AG87 Studios. Android, in closed testing, with 1,000 levels.'),
   loopA: L('En Loop Potion el líquido gira en un canal con lugar limitado, y lo difícil es qué frasco tocar y cuándo. Está pensado para gente grande: letra grande, un símbolo en cada color y todos los niveles con solución sin potenciadores.', 'In Loop Potion the liquid spins in a channel with limited room, and the hard part is which flask to tap and when. It’s made for an older audience: large text, a symbol on every color, and every level solvable without boosters.'),
@@ -59,12 +60,12 @@ const TXT = {
   unmagicRol: L('Game designer y project manager en un equipo de 6. Proyecto final en UADE, 2026. PC, Unity 6.', 'Game designer and project manager on a team of 6. Final project at UADE, 2026. PC, Unity 6.'),
   unmagicA: L('Unmagic es un roguelite táctico por turnos. El tiempo avanza solo cuando actuás, y los ataques se anuncian en la grilla antes de caer. Ningún golpe se bloquea: hay que moverse.', 'Unmagic is a turn-based tactical roguelite. Time advances only when you act, and attacks are announced on the grid before they land. No hit can be blocked: you have to move.'),
   unmagicB: L('Armé una versión mínima para que lo pruebes. No te explico las reglas.', 'I built a tiny version for you to try. I won’t explain the rules.'),
-  itch: L('Descargarlo para Windows', 'Download it for Windows'),
+  itch: L('Ver Unmagic en itch.io', 'See Unmagic on itch.io'),
 
   davinci: L('Donde empecé', 'Where I started'),
   davinciTexto: L('En la Escuela Da Vinci hice más de 20 juegos. Estos son ocho.', 'At Escuela Da Vinci I made more than 20 games. These are eight of them.'),
   recorridoTitulo: L('Dónde enseñé y estudié', 'Where I’ve taught and studied'),
-  herramientas: L('Trabajo con Unity, C#, Unreal Engine, Photon, Claude Code, Blender, Maya, Adobe Suite, Git, Figma, Miro, Notion, HackNPlan, Google Sheets, Google Play Console, AdMob y Google Ads.', 'I work with Unity, C#, Unreal Engine, Photon, Claude Code, Blender, Maya, Adobe Suite, Git, Figma, Miro, Notion, HackNPlan, Google Sheets, Google Play Console, AdMob and Google Ads.'),
+  herramientas: L('Trabajo con Unity, C#, Unreal Engine, Photon, Blender, Maya, Adobe Suite, Git, Figma, Miro, Notion, HackNPlan, Google Sheets, Google Play Console, AdMob y Google Ads.', 'I work with Unity, C#, Unreal Engine, Photon, Blender, Maya, Adobe Suite, Git, Figma, Miro, Notion, HackNPlan, Google Sheets, Google Play Console, AdMob and Google Ads.'),
   contactoTitulo: L('¿Hacemos un juego?', 'Want to make a game?'),
   contactoTexto: L('Trabajo en remoto o presencial en Buenos Aires.', 'I work remotely or on site in Buenos Aires.')
 };
