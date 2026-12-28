@@ -42,9 +42,9 @@ const TXT = {
   noctisJefes: [L('Uno tiene un aura que frena el daño.', 'One has an aura that blocks damage.'), L('A otro lo protegen torres desde lejos.', 'Another is shielded by towers from afar.'), L('Otro tiene un reflejo que recibe los golpes.', 'Another has a mirror twin that takes the hits.'), L('Y otro, lunas que orbitan más lejos que tu campo.', 'And another, moons that orbit wider than your field.')],
   noctisLetra: L('La letra de NOCTIS es m6x11plus, de Daniel Linssen.', 'The NOCTIS typeface is m6x11plus, by Daniel Linssen.'),
 
-  testers: L('Sumate al grupo de testers', 'Join the testers group'),
+  loopPlay: L('Descargalo en Google Play', 'Get it on Google Play'),
   loopRegla: L('Se gana eligiendo, no apurándose', 'You win by choosing, not by rushing'),
-  loopRol: L('Game designer y productor en AG87 Studios. Android, en prueba cerrada, con 1.000 niveles.', 'Game designer and producer at AG87 Studios. Android, in closed testing, with 1,000 levels.'),
+  loopRol: L('Game designer y productor en AG87 Studios. Android, con 1.000 niveles.', 'Game designer and producer at AG87 Studios. Android, with 1,000 levels.'),
   loopA: L('En Loop Potion el líquido gira en un canal con lugar limitado, y lo difícil es qué frasco tocar y cuándo. Está pensado para gente grande: letra grande, un símbolo en cada color y todos los niveles con solución sin potenciadores.', 'In Loop Potion the liquid spins in a channel with limited room, and the hard part is which flask to tap and when. It’s made for an older audience: large text, a symbol on every color, and every level solvable without boosters.'),
 
   sealRegla: L('La fricción va en la tarea, nunca en orientarse', 'Friction belongs in the task, never in finding your way'),
